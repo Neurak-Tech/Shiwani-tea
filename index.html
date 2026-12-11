@@ -8,14 +8,13 @@
 <meta name="theme-color" content="#07351A">
 <meta property="og:title" content="Shiwani Tea · Taste The Serenity">
 <meta property="og:description" content="Gold, Premium and Elaichi Chai CTC tea. Enquire on WhatsApp.">
-<meta property="og:image" content="assets/hero-trio.webp">
+<meta property="og:image" content="assets/hero-stage.webp">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..900&family=Great+Vibes&family=Manrope:wght@500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/pouch-gold.webp" media="(max-width:899px)">
-<link rel="preload" as="image" href="assets/hero-trio.webp" media="(min-width:900px)">
+<link rel="preload" as="image" href="assets/photo-1491497895121-1334fc14d8c9.jpg">
 <style>
 :root{
   --green:#0E5A2A; --green-deep:#07351A; --green-ink:#0A3F1E; --leaf:#3F8F3A;
@@ -94,11 +93,12 @@ p{margin:0}
 .switch a.on i{box-shadow:0 0 0 2px #fff}
 
 /* HERO */
-.hero{min-height:100svh;padding-top:var(--nav-h);color:var(--green-deep);background:linear-gradient(180deg,#FCEFD2 0%,#F6DCA0 55%,#E8C27A 100%)}
-.hero-media{position:relative;margin:0 -0px}
-.hero-media img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.hero-media::before{content:"";position:absolute;inset:0 0 auto 0;height:28%;background:linear-gradient(180deg,#F6DCA0,transparent);z-index:1}
-.hero-copy{padding:34px 0 26px;position:relative;z-index:3}
+.hero{position:relative;min-height:100svh;padding-top:var(--nav-h);display:flex;align-items:center;color:var(--green-deep);background:#123d22;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(252,239,210,.94) 0%,rgba(252,239,210,.78) 30%,rgba(252,239,210,.22) 50%,rgba(255,255,255,0) 64%),
+  linear-gradient(180deg,rgba(255,255,255,.18),transparent 28%,rgba(7,53,26,.16)),
+  url("assets/photo-1491497895121-1334fc14d8c9.jpg") center 42%/cover no-repeat}
+.hero-copy{padding:22px 0 18px;position:relative;z-index:3}
 .hero h1{font-size:clamp(46px,12.5vw,104px);font-weight:900;line-height:.92;letter-spacing:-.015em}
 .hero h1 .script{display:block;font-size:1.22em;color:transparent;background:linear-gradient(100deg,#6E4A0E 0%,#B8862A 28%,#E9C25E 48%,#A8761E 68%,#5E400C 100%);-webkit-background-clip:text;background-clip:text;background-size:200% 100%;animation:shine 6s ease-in-out infinite;padding:0 .12em .12em 0;margin-top:-.05em;filter:drop-shadow(0 2px 1px rgba(60,35,5,.35));padding-left:.06em}
 @keyframes shine{0%,100%{background-position:0 0}50%{background-position:100% 0}}
@@ -109,22 +109,40 @@ p{margin:0}
 .chips li{display:flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font-weight:800;font-size:13px;background:rgba(255,255,255,.55);border:1px solid rgba(7,53,26,.15)}
 .chips li svg{width:16px;height:16px}
 .hero .hero-logo{width:min(150px,40vw);height:auto;margin-bottom:14px;filter:drop-shadow(0 6px 14px rgba(255,255,255,.6))}
+.hero-layout{display:flex;flex-direction:column;gap:4px;width:100%}
+.hero-stage{position:relative;order:-1;z-index:2;display:flex;flex-direction:column;align-items:center;width:max-content;max-width:100%;margin:6px auto 0}
+.hero-row{display:flex;align-items:flex-end;justify-content:center}
+.hero-row-back{--h:128px;z-index:1;margin-bottom:calc(var(--h) * -.32)}
+.hero-row-front{z-index:2}
+.hero-pack{position:relative;margin:0 calc(var(--h) * -.07);z-index:var(--z,2)}
+.hero-pack img{height:var(--h);width:auto;max-width:none;display:block;transform-origin:50% 100%;filter:drop-shadow(0 14px 12px rgba(0,0,0,.28));transition:transform .5s cubic-bezier(.2,.8,.2,1);animation:heroBob 6.5s ease-in-out infinite}
+@keyframes heroBob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.hero-pack:hover{z-index:6}
+.hero-pack:hover img{transform:scale(1.05);animation-play-state:paused}
+.hp-es{--h:128px;--z:1}
+.hp-gp{--h:148px;--z:3}
+.hp-ep{--h:128px;--z:1}
+.hp-g1{--h:108px;--z:4}
+.hp-pj{--h:124px;--z:5}
+.hp-ej{--h:108px;--z:4}
+.hp-g1 img{animation-delay:.4s}.hp-pj img{animation-delay:.9s}.hp-ep img{animation-delay:1.3s}
 @media(min-width:900px){
-  .hero{display:flex;align-items:center;background:#E9C98A;min-height:min(100svh,56.25vw)}
-  .hero-media{position:absolute;inset:0}
-  .hero-media img{height:100%;aspect-ratio:auto;object-position:100% 50%}
-  .hero-media::before{inset:0;height:auto;width:60%;background:linear-gradient(90deg,rgba(252,239,210,.96) 0%,rgba(252,239,210,.85) 45%,rgba(252,239,210,0) 75%)}
-  .hero-media::after{content:"";position:absolute;inset:auto 0 0 0;height:24%;background:linear-gradient(0deg,rgba(7,53,26,.35),transparent);z-index:1}
-  .hero-copy{max-width:470px;padding:30px 0 50px}.hero h1{font-size:clamp(60px,6.2vw,92px)}.hero .lede{font-size:17px}
+  .hero-layout{display:grid;grid-template-columns:minmax(300px,430px) minmax(0,1fr);align-items:end;gap:10px 28px;min-height:calc(100svh - var(--nav-h) - 28px);padding-bottom:36px}
+  .hero-copy{max-width:470px;padding:30px 0 8px}
+  .hero h1{font-size:clamp(60px,6.2vw,92px)}
+  .hero .lede{font-size:17px}
+  .hero-stage{order:0;margin:0 0 8px auto;align-self:end}
+  .hero-row-back{--h:min(286px,39vh)}
+  .hp-es,.hp-ep{--h:min(286px,39vh)}
+  .hp-gp{--h:min(340px,46vh)}
+  .hp-g1,.hp-ej{--h:min(196px,27vh)}
+  .hp-pj{--h:min(224px,31vh)}
 }
 .leaves{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .leaves span{position:absolute;top:-40px;width:26px;height:26px;opacity:.85;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2C31 9 34 22 26 32c-3 4-6 6-6 6s-3-2-6-6C6 22 9 9 20 2z' fill='%233F8F3A'/%3E%3Cpath d='M20 6v30' stroke='%23F3DE9A' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;animation:fall linear infinite}
 .leaves span:nth-child(2n){filter:hue-rotate(-25deg) brightness(1.2);width:18px;height:18px}
 @keyframes fall{0%{transform:translate(0,-40px) rotate(0)}50%{transform:translate(60px,50vh) rotate(160deg)}100%{transform:translate(-20px,105vh) rotate(320deg)}}
 .scroll-cue{display:none}
-@media(min-width:900px){.scroll-cue{display:flex;position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;color:#fff;font-weight:800;font-size:12px;letter-spacing:.2em;text-transform:uppercase;flex-direction:column;align-items:center;gap:6px}
-.scroll-cue i{width:2px;height:34px;background:linear-gradient(#fff,transparent);animation:cue 1.8s infinite}}
-@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* RANGE BENTO */
 .range{padding:80px 0 90px;background:var(--cream)}
@@ -139,6 +157,7 @@ p{margin:0}
 .tile b{font-family:var(--serif);font-size:20px;line-height:1.05;font-weight:800}
 .tile small{font-weight:700;font-size:12.5px;opacity:.85;margin-top:4px}
 .tile .arrow{position:absolute;right:14px;bottom:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2)}
+.tile.t-gold img{width:85%;height:68%;object-fit:contain}
 .t-gold{background:radial-gradient(120% 80% at 50% 10%,#FFF1C2 0%,#E3C06C 45%,#9C7630 100%);color:var(--green-deep)}
 .t-premium{background:radial-gradient(120% 80% at 50% 10%,#3E93E6 0%,#1466B8 50%,#0A3C7A 100%);color:#fff}
 .t-elaichi{background:radial-gradient(120% 80% at 50% 10%,#EEF27A 0%,#B9C52C 45%,#2E7A2A 100%);color:#fff}
@@ -152,6 +171,8 @@ p{margin:0}
 .stage{position:relative;display:grid;place-items:center;min-height:420px;perspective:1000px}
 .stage .pack{position:relative;z-index:2;width:min(78%,380px);transform-style:preserve-3d;transition:transform .2s ease-out;filter:drop-shadow(0 40px 40px rgba(0,0,0,.38)) drop-shadow(0 8px 10px rgba(0,0,0,.2));animation:bob 6s ease-in-out infinite}
 .stage .pack img{width:100%;height:auto}
+.s-gold .stage{min-height:clamp(220px,55vw,420px)}
+.s-gold .stage .pack{width:min(70%,340px)}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
 .stage .floor{position:absolute;bottom:4%;left:50%;width:62%;height:34px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);filter:blur(4px);z-index:1}
 .stage .giant{position:absolute;z-index:0;inset:auto;font-family:var(--script);font-size:clamp(170px,42vw,360px);line-height:1;white-space:nowrap;pointer-events:none;user-select:none}
@@ -225,7 +246,8 @@ p{margin:0}
 .fmt-panel[data-k=premium]{background:radial-gradient(100% 90% at 50% 0%,#3E93E6,#1466B8 60%,#0A3C7A);color:#fff}
 .fmt-panel[data-k=elaichi]{background:radial-gradient(100% 90% at 50% 0%,#EEF27A,#B9C52C 55%,#2E7A2A);color:var(--green-deep)}
 .fmt-row{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:640px){.fmt-row{grid-template-columns:repeat(3,1fr)}}
+#fmt-premium .fmt-row{grid-template-columns:minmax(0,280px);justify-content:center}
+@media(min-width:900px){.fmt-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .fmt{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:24px;padding:18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;backdrop-filter:blur(4px)}
 .fmt .art{height:220px;display:grid;place-items:center;margin-bottom:6px}
 .fmt .art img,.fmt .art svg{height:220px;width:auto;filter:drop-shadow(0 18px 16px rgba(0,0,0,.3));transition:transform .4s}
@@ -251,9 +273,8 @@ p{margin:0}
 .brew h2 .script{color:#F2A93B}
 .brew .grid{display:grid;gap:36px;align-items:center}
 @media(min-width:900px){.brew .grid{grid-template-columns:1fr 1.1fr;gap:60px}}
-.cupwrap{position:relative;max-width:420px;margin:0 auto;width:100%}
-.cupwrap img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:28px;box-shadow:0 40px 60px -30px rgba(0,0,0,.7),0 0 0 1px rgba(251,235,203,.14)}
-@media(min-width:900px){.cupwrap{max-width:460px}}
+.cupwrap{position:relative;max-width:720px;margin:0 auto;width:100%}
+.cupwrap img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 42%;border-radius:28px;box-shadow:0 40px 60px -30px rgba(0,0,0,.7),0 0 0 1px rgba(251,235,203,.14)}
 .brew ol{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;counter-reset:b}
 .brew ol li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:20px;background:rgba(251,235,203,.07);border:1px solid rgba(251,235,203,.16)}
 .brew ol li::before{counter-increment:b;content:counter(b);flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:900;background:#F2A93B;color:#2A170D}
@@ -366,33 +387,16 @@ footer .fine{margin-top:16px;font-size:12.5px;opacity:.7}
 .foot-contact a{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:700;text-decoration:none}
 .foot-contact svg{width:18px;height:18px;color:var(--gold-hi)}
 
-/* ===== MOBILE HERO: fanned packs over sunrise + tea hills ===== */
-.hero-fan,.hero-kicker{display:none}
+.hero-kicker{display:none}
 @media(max-width:899px){
-  .hero{display:flex;flex-direction:column;min-height:100svh;background:#07351A;color:#FBF3E1}
-  .hero-media,.hero .hero-logo,.hero>.leaves{display:none}
-  .hero-fan{display:block;position:relative;flex:none;height:clamp(290px,45svh,440px);overflow:hidden;
-    background:radial-gradient(60% 45% at 50% 40%,rgba(255,246,206,.95) 0%,rgba(255,221,140,.6) 35%,rgba(255,221,140,0) 70%),linear-gradient(180deg,#FFE9B5 0%,#F9CF78 38%,#EFA24C 70%,#D9782F 100%)}
-  .hero-fan .sun{position:absolute;left:50%;top:34%;width:150vw;height:150vw;transform:translate(-50%,-50%);border-radius:50%;
-    background:repeating-conic-gradient(from 0deg,rgba(255,250,228,.55) 0 5deg,transparent 5deg 15deg);
-    -webkit-mask:radial-gradient(closest-side,#000 8%,transparent 70%);mask:radial-gradient(closest-side,#000 8%,transparent 70%);animation:spin 70s linear infinite}
-  .hero-fan .hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:24%;z-index:4}
-  .fp{position:absolute;left:50%;bottom:11%;z-index:2;opacity:0;transition:transform 1.1s cubic-bezier(.2,.9,.25,1.15),opacity .7s ease}
-  .fp img{width:100%;height:auto;filter:drop-shadow(0 22px 18px rgba(60,25,5,.45)) drop-shadow(0 0 22px rgba(255,236,170,.55))}
-  .fp-c{width:min(41%,180px);z-index:3;transform:translate(-50%,90px) scale(.75)}
-  .fp-l{width:min(32%,140px);bottom:16%;transform:translate(-50%,110px) rotate(0) scale(.7)}
-  .fp-r{width:min(31%,136px);bottom:16%;transform:translate(-50%,110px) rotate(0) scale(.7)}
-  .hero.go .fp{opacity:1}
-  .hero.go .fp-c{transform:translate(-50%,0) scale(1);transition-delay:.15s}
-  .hero.go .fp-l{transform:translate(-122%,0) rotate(-13deg);transition-delay:.35s}
-  .hero.go .fp-r{transform:translate(36%,0) rotate(13deg);transition-delay:.45s}
-  .hero.go .fp img{animation:bob 6s ease-in-out 1.6s infinite}
-  .hero.go .fp-l img{animation-delay:2.4s}.hero.go .fp-r img{animation-delay:3.1s}
-  .fan-leaves{position:absolute;inset:0 0 30% 0;z-index:1;pointer-events:none;overflow:hidden}
-  .fan-leaves span{position:absolute;top:-30px;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2C31 9 34 22 26 32c-3 4-6 6-6 6s-3-2-6-6C6 22 9 9 20 2z' fill='%233F8F3A'/%3E%3Cpath d='M20 6v30' stroke='%23F3DE9A' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;animation:fanfall linear infinite;opacity:.9}
-  @keyframes fanfall{0%{transform:translate(0,-30px) rotate(0)}100%{transform:translate(30px,320px) rotate(300deg)}}
-  .hero .wrap{flex:1;display:flex;flex-direction:column}
-  .hero-copy{padding:2px 0 26px;text-align:left}
+  .hero{align-items:stretch}
+  .hero-bg{background:
+    linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(7,53,26,0) 38%,rgba(7,53,26,.55) 62%,#07351A 78%),
+    url("assets/photo-1491497895121-1334fc14d8c9.jpg") center 30%/cover no-repeat}
+  .hero .hero-logo,.hero>.leaves{display:none}
+  .hero .wrap{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+  .hero-stage{height:auto}
+  .hero-copy{padding:8px 0 22px;text-align:left}
   .hero-kicker{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi)}
   .hero-kicker::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
   .hero h1{font-size:clamp(42px,12.6vw,58px);color:#FBF3E1;margin-top:8px;line-height:.95}
@@ -407,10 +411,6 @@ footer .fine{margin-top:16px;font-size:12.5px;opacity:.7}
   .hero .btn-ghost{color:#FBF3E1;border-color:rgba(243,222,154,.55);background:rgba(255,255,255,.06)}
   .hero .chips{margin-top:14px;gap:6px;flex-wrap:nowrap}
   .hero .chips li{background:rgba(243,222,154,.1);border-color:rgba(243,222,154,.35);color:var(--gold-hi);font-size:12px;padding:6px 11px}
-}
-@media(max-width:899px) and (prefers-reduced-motion: reduce){
-  .fp{opacity:1;transition:none}
-  .fp-c{transform:translate(-50%,0)}.fp-l{transform:translate(-122%,0) rotate(-13deg)}.fp-r{transform:translate(36%,0) rotate(13deg)}
 }
 
 @media(max-width:899px){.hero .chips li{white-space:nowrap}.hero .chips li svg{width:14px;height:14px}}
@@ -536,17 +536,9 @@ footer .fine{margin-top:16px;font-size:12.5px;opacity:.7}
 <main id="main">
 <!-- HERO -->
 <section class="hero" aria-labelledby="h-hero">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="leaves" aria-hidden="true"></div>
-  <div class="hero-media"><picture><source media="(max-width:899px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="assets/hero-trio.webp" alt="Shiwani Tea Gold, Premium and Elaichi Chai pouches on a wooden table above a misty tea garden at sunrise, with a glass of milk chai" width="1280" height="720" fetchpriority="high"></picture></div>
-  <div class="hero-fan" aria-hidden="true">
-    <div class="sun"></div>
-    <div class="fan-leaves"></div>
-    <div class="fp fp-l"><img src="assets/pouch-premium.webp" alt="" width="644" height="1033"></div>
-    <div class="fp fp-r"><img src="assets/pouch-elaichi.webp" alt="" width="583" height="991"></div>
-    <div class="fp fp-c"><img src="assets/pouch-gold.webp" alt="" width="635" height="1017" fetchpriority="high"></div>
-    <svg class="hills" viewBox="0 0 390 160" preserveAspectRatio="none"><path d="M0 70 C60 30 120 40 190 62 S320 30 390 50 V160 H0Z" fill="#5E9A3A" opacity=".75"/><path d="M0 96 C70 66 150 92 220 80 S330 60 390 78 V160 H0Z" fill="#2F7A2E"/><path d="M0 104 q20-7 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V160 H0Z" fill="#1C5E26" opacity=".9"/><path d="M0 122 C90 104 180 128 260 116 S360 104 390 112 V160 H0Z" fill="#07351A"/></svg>
-  </div>
-  <div class="wrap">
+  <div class="wrap hero-layout">
     <div class="hero-copy">
       <img class="hero-logo reveal" src="assets/logo-green.png" alt="Shiwani Tea" width="220" height="172">
       <span class="hero-kicker reveal">CTC chai patti · Siliguri</span>
@@ -560,6 +552,18 @@ footer .fine{margin-top:16px;font-size:12.5px;opacity:.7}
         <li><svg><use href="#i-leaf"/></svg>100% Natural</li><li><svg><use href="#i-cup"/></svg>CTC Tea</li><li><svg><use href="#i-pin"/></svg>Product of India</li>
       </ul>
     </div>
+    <div class="hero-stage" aria-label="Gold, Premium and Elaichi Chai packs">
+      <div class="hero-row hero-row-back">
+        <figure class="hero-pack hp-es"><img src="assets/pack/elaichi-sachet.webp" alt="Shiwani Tea Elaichi Chai sachet" width="847" height="1225"></figure>
+        <figure class="hero-pack hp-gp"><img src="assets/pack/gold-pouch.webp" alt="Shiwani Tea Gold pouch" width="917" height="1278" fetchpriority="high"></figure>
+        <figure class="hero-pack hp-ep"><img src="assets/pack/elaichi-pouch.webp" alt="Shiwani Tea Elaichi Chai pouch" width="703" height="999"></figure>
+      </div>
+      <div class="hero-row hero-row-front">
+        <figure class="hero-pack hp-g1"><img src="assets/pack/gold-jar.webp" alt="Shiwani Tea Gold jar" width="881" height="1007"></figure>
+        <figure class="hero-pack hp-pj"><img src="assets/pack/premium-jar-pack.webp" alt="Shiwani Tea Premium jar" width="917" height="1010"></figure>
+        <figure class="hero-pack hp-ej"><img src="assets/pack/elaichi-jar.webp" alt="Shiwani Tea Elaichi Chai jar" width="915" height="996"></figure>
+      </div>
+    </div>
   </div>
   <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
 </section>
@@ -572,9 +576,9 @@ footer .fine{margin-top:16px;font-size:12.5px;opacity:.7}
       <h2 id="h-range">Three blends. One <span class="script">family.</span></h2>
     </div>
     <div class="bento">
-      <a class="tile t-gold reveal" href="#gold"><img src="assets/pouch-gold.webp" alt="" loading="lazy" width="635" height="1017"><b>Shiwani Tea Gold</b><small>Rich aroma · Strong &amp; refreshing</small></a>
-      <a class="tile t-premium reveal d1" href="#premium"><img src="assets/pouch-premium.webp" alt="" loading="lazy" width="644" height="1033"><b>Shiwani Tea Premium</b><small>Premium CTC tea</small></a>
-      <a class="tile t-elaichi reveal d2" href="#elaichi"><img src="assets/pouch-elaichi.webp" alt="" loading="lazy" width="583" height="991"><b>Shiwani Tea Elaichi Chai</b><small>इलायची चाय · Refreshing aroma</small></a>
+      <a class="tile t-gold reveal" href="#gold"><img src="assets/pack/gold-pouch.webp" alt="" loading="lazy" width="917" height="1278"><b>Shiwani Tea Gold</b><small>Rich aroma · Strong &amp; refreshing</small></a>
+      <a class="tile t-premium reveal d1" href="#premium"><img src="assets/pack/premium-jar-pack.webp" alt="" loading="lazy" width="917" height="1010"><b>Shiwani Tea Premium</b><small>Premium CTC tea</small></a>
+      <a class="tile t-elaichi reveal d2" href="#elaichi"><img src="assets/pack/elaichi-pouch.webp" alt="" loading="lazy" width="703" height="999"><b>Shiwani Tea Elaichi Chai</b><small>इलायची चाय · Refreshing aroma</small></a>
     </div>
   </div>
 </section>
@@ -585,18 +589,18 @@ footer .fine{margin-top:16px;font-size:12.5px;opacity:.7}
     <div class="stage reveal">
       <span class="giant" aria-hidden="true">Gold</span>
       <div class="badge-ring" aria-hidden="true"><div><b>Rich</b>Aroma, Strong &amp; Refreshing</div></div>
-      <div class="pack tilt"><img src="assets/pouch-gold.webp" alt="Shiwani Tea Gold 1Kg pouch: gold pack with a sunrise over tea hills, a black teapot and a cup of chai" loading="lazy" width="635" height="1017"></div>
+      <div class="pack tilt"><img src="assets/pack/gold-pouch.webp" alt="Shiwani Tea Gold pouch: gold pack with a teapot, a cup of chai and tea hills" loading="lazy" width="917" height="1278"></div>
       <div class="floor"></div>
     </div>
     <div class="copy">
       <span class="eyebrow reveal">Shiwani Tea Gold · CTC Tea</span>
       <h2 id="h-gold" class="name reveal d1">Shiwani Tea <span class="script" style="font-size:1.3em;color:#7A5B22">Gold</span></h2>
       <span class="tag script reveal d1">Taste The Serenity</span>
-      <p class="lede reveal d2">Our golden everyday blend. 100% natural CTC tea, 100% blended for a rich aroma and a strong, refreshing cup of chai.</p>
+      <p class="lede reveal d2">Our golden everyday blend. 100% natural CTC tea blended for a rich aroma and a strong, refreshing cup of chai.</p>
       <ul class="points reveal d2">
         <li><svg><use href="#i-leaf"/></svg>100% Natural</li>
         <li><svg><use href="#i-cup"/></svg>CTC Tea</li>
-        <li><svg><use href="#i-blend"/></svg>100% Blended</li>
+        <li><svg><use href="#i-blend"/></svg>Blended</li>
         <li><svg><use href="#i-spark"/></svg>Rich Aroma, Strong &amp; Refreshing</li>
       </ul>
       <div class="meta reveal d3"><span class="pill">1Kg pouch</span><span>Product of India</span><span>100% Veg</span></div>
@@ -615,7 +619,7 @@ footer .fine{margin-top:16px;font-size:12.5px;opacity:.7}
     <div class="stage reveal">
       <div class="halo" aria-hidden="true"></div>
       <span class="giant" aria-hidden="true">Premium</span>
-      <div class="pack tilt"><img src="assets/pouch-premium.webp" alt="Shiwani Tea Premium CTC Tea 1Kg pouch: royal blue pack with gold leaf, cardamom, cinnamon and star anise art and a glass cup over a tea garden" loading="lazy" width="644" height="1033"></div>
+      <div class="pack tilt"><img src="assets/pack/premium-jar-pack.webp" alt="Shiwani Tea Premium CTC Tea jar: blue label, red cap, and a cup of tea over tea hills" loading="lazy" width="917" height="1010"></div>
       <div class="floor"></div>
     </div>
     <div class="copy">
@@ -629,9 +633,9 @@ footer .fine{margin-top:16px;font-size:12.5px;opacity:.7}
         <li><svg><use href="#i-blend"/></svg>Premium blend</li>
         <li><svg><use href="#i-pin"/></svg>Packed in Siliguri</li>
       </ul>
-      <div class="meta reveal d3"><span class="pill">1Kg pouch</span><span>Product of India</span><span>100% Veg</span></div>
+      <div class="meta reveal d3"><span class="pill">Jar</span><span>Product of India</span><span>100% Veg</span></div>
       <div class="cta reveal d3">
-        <a class="btn btn-wa" href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20enquire%20about%20Shiwani%20Tea%20Premium%20%E2%80%93%201Kg%20pouch.%20Please%20share%20the%20price%20and%20availability." data-wa="premium" data-f="pouch" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enquire on WhatsApp</a>
+        <a class="btn btn-wa" href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20enquire%20about%20Shiwani%20Tea%20Premium%20%E2%80%93%20jar.%20Please%20share%20the%20price%20and%20availability." data-wa="premium" data-f="jar" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enquire on WhatsApp</a>
         <span class="price-note">Enquire for price</span>
       </div>
     </div>
@@ -644,7 +648,7 @@ footer .fine{margin-top:16px;font-size:12.5px;opacity:.7}
   <div class="pods" aria-hidden="true"><span style="left:8%;top:30%;--r:-20deg"></span><span style="right:10%;top:18%;--r:40deg;animation-delay:-2s"></span><span style="left:46%;bottom:8%;--r:10deg;animation-delay:-4s"></span></div>
   <div class="wrap grid">
     <div class="stage reveal">
-      <div class="pack tilt"><img src="assets/pouch-elaichi.webp" alt="Shiwani Tea Elaichi Chai 1Kg pouch: lime-green pack with a glass cup of chai and cardamom over a tea garden" loading="lazy" width="583" height="991"></div>
+      <div class="pack tilt"><img src="assets/pack/elaichi-pouch.webp" alt="Shiwani Tea Elaichi Chai pouch: green pack with a glass cup of chai and cardamom over a tea garden" loading="lazy" width="703" height="999"></div>
       <div class="floor"></div>
     </div>
     <div class="copy">
@@ -672,103 +676,19 @@ footer .fine{margin-top:16px;font-size:12.5px;opacity:.7}
   <div class="wrap">
     <span class="eyebrow reveal" style="color:var(--gold-deep)">Pack formats</span>
     <h2 id="h-formats" class="reveal d1">Pouch, jar or <span class="script">sachet.</span></h2>
-    <p class="lede reveal d2" style="margin-top:14px;color:var(--chai-2)">Shiwani Tea comes in a 1Kg pouch. Want a jar for the kitchen shelf, sachets for travel or gifting, or another pack size? Ask us on WhatsApp.</p>
+    <p class="lede reveal d2" style="margin-top:14px;color:var(--chai-2)">Gold is a 1 kg jar, a pouch and a 3 kg jar. Premium is a jar. Elaichi Chai is a 1Kg pouch, a jar and sachets. Other pack sizes on enquiry.</p>
     <div class="tabs reveal d2" role="tablist" aria-label="Choose a blend">
       <button role="tab" data-k="gold" aria-selected="true" aria-controls="fmt-gold" id="tab-gold">Gold</button>
       <button role="tab" data-k="premium" aria-selected="false" aria-controls="fmt-premium" id="tab-premium" tabindex="-1">Premium</button>
       <button role="tab" data-k="elaichi" aria-selected="false" aria-controls="fmt-elaichi" id="tab-elaichi" tabindex="-1">Elaichi</button>
     </div>
     <div class="fmt-panel on" id="fmt-gold" data-k="gold" role="tabpanel" aria-labelledby="tab-gold">
-<div class="fmt-row"><div class="fmt"><div class="art"><img src="assets/pouch-gold.webp" alt="Shiwani Tea Gold pouch" loading="lazy"></div><div class="txt"><b>1Kg Pouch</b><small>Current pack</small><a class="btn btn-wa btn-sm" href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20enquire%20about%20Shiwani%20Tea%20Gold%20%E2%80%93%201Kg%20pouch.%20Please%20share%20the%20price%20and%20availability." data-wa="gold" data-f="pouch" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enquire</a></div></div><div class="fmt"><div class="art"><svg viewBox="0 0 220 300" role="img" aria-label="Shiwani Tea Gold jar design preview"><defs>
-<linearGradient id="jgoldl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#B48A35"/><stop offset="1" stop-color="#7A5B22"/></linearGradient>
-<linearGradient id="jgoldb" x1="0" x2="1"><stop offset="0" stop-color="#7A5B22"/><stop offset=".45" stop-color="#F6DF94"/><stop offset="1" stop-color="#B48A35"/></linearGradient>
-<linearGradient id="jgoldg" x1="0" x2="1"><stop offset="0" stop-color="#1b0d06"/><stop offset=".5" stop-color="#4a2a17"/><stop offset="1" stop-color="#1b0d06"/></linearGradient>
-<pattern id="jgoldp" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.1" fill="#6b3f22"/><circle cx="7.5" cy="7" r="1.6" fill="#2a160a"/></pattern></defs>
-<ellipse cx="110" cy="288" rx="86" ry="9" fill="rgba(0,0,0,.25)"/>
-<rect x="26" y="70" width="168" height="214" rx="30" fill="url(#jgoldg)"/><rect x="26" y="70" width="168" height="214" rx="30" fill="url(#jgoldp)" opacity=".8"/>
-<rect x="26" y="70" width="168" height="214" rx="30" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
-<rect x="38" y="56" width="144" height="22" rx="6" fill="rgba(255,255,255,.25)"/>
-<rect x="34" y="14" width="152" height="50" rx="12" fill="url(#jgoldl)"/>
-<g stroke="rgba(0,0,0,.18)" stroke-width="3"><line x1="48" y1="20" x2="48" y2="58"/><line x1="60" y1="20" x2="60" y2="58"/><line x1="72" y1="20" x2="72" y2="58"/><line x1="84" y1="20" x2="84" y2="58"/><line x1="96" y1="20" x2="96" y2="58"/><line x1="108" y1="20" x2="108" y2="58"/><line x1="120" y1="20" x2="120" y2="58"/><line x1="132" y1="20" x2="132" y2="58"/><line x1="144" y1="20" x2="144" y2="58"/><line x1="156" y1="20" x2="156" y2="58"/><line x1="168" y1="20" x2="168" y2="58"/></g>
-<rect x="34" y="14" width="152" height="12" rx="6" fill="rgba(255,255,255,.28)"/>
-<rect x="26" y="120" width="168" height="124" fill="url(#jgoldb)"/>
-<rect x="26" y="120" width="168" height="5" fill="#0E5A2A" opacity=".9"/><rect x="26" y="239" width="168" height="5" fill="#0E5A2A" opacity=".9"/>
-<image href="assets/logo-green.png" x="62" y="128" width="96" height="75"/>
-<text x="110" y="226" text-anchor="middle" font-family="Fraunces, serif" font-weight="800" font-size="20" fill="#0A3F1E">Gold</text>
-<path d="M44 86 q-6 90 0 186" stroke="rgba(255,255,255,.45)" stroke-width="9" fill="none" stroke-linecap="round"/>
-<path d="M62 84 q-3 30 0 30" stroke="rgba(255,255,255,.3)" stroke-width="5" fill="none" stroke-linecap="round"/>
-</svg></div><div class="txt"><b>Jar</b><small>Ask about availability</small><a class="btn btn-wa btn-sm" href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20enquire%20about%20Shiwani%20Tea%20Gold%20%E2%80%93%20jar.%20Please%20share%20the%20price%20and%20availability." data-wa="gold" data-f="jar" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enquire</a></div></div><div class="fmt"><div class="art"><svg viewBox="0 0 180 260" role="img" aria-label="Shiwani Tea Gold sachet design preview"><defs>
-<linearGradient id="sgoldb" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F6DF94"/><stop offset=".55" stop-color="#B48A35"/><stop offset="1" stop-color="#7A5B22"/></linearGradient>
-<linearGradient id="sgolds" x1="0" x2="1"><stop offset="0" stop-color="rgba(0,0,0,.25)"/><stop offset=".18" stop-color="rgba(255,255,255,.35)"/><stop offset=".3" stop-color="rgba(255,255,255,0)"/><stop offset=".85" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.3)"/></linearGradient></defs>
-<ellipse cx="90" cy="252" rx="66" ry="6" fill="rgba(0,0,0,.22)"/>
-<path d="M20 22 L20 22 L28 15 L36 22 L44 15 L52 22 L60 15 L68 22 L76 15 L84 22 L92 15 L100 22 L108 15 L116 22 L124 15 L132 22 L140 15 L148 22 L156 15 L160 238 L160 238 L152 245 L144 238 L136 245 L128 238 L120 245 L112 238 L104 245 L96 238 L88 245 L80 238 L72 245 L64 238 L56 245 L48 238 L40 245 L32 238 L24 245 L20 238 Z" fill="url(#sgoldb)"/><path d="M20 22 L20 22 L28 15 L36 22 L44 15 L52 22 L60 15 L68 22 L76 15 L84 22 L92 15 L100 22 L108 15 L116 22 L124 15 L132 22 L140 15 L148 22 L156 15 L160 238 L160 238 L152 245 L144 238 L136 245 L128 238 L120 245 L112 238 L104 245 L96 238 L88 245 L80 238 L72 245 L64 238 L56 245 L48 238 L40 245 L32 238 L24 245 L20 238 Z" fill="url(#sgolds)"/>
-<rect x="20" y="22" width="140" height="22" fill="rgba(0,0,0,.12)"/><rect x="20" y="216" width="140" height="22" fill="rgba(0,0,0,.12)"/>
-<g stroke="rgba(255,255,255,.25)" stroke-width="1.5"><line x1="24" y1="24" x2="24" y2="42"/><line x1="24" y1="218" x2="24" y2="236"/><line x1="30" y1="24" x2="30" y2="42"/><line x1="30" y1="218" x2="30" y2="236"/><line x1="36" y1="24" x2="36" y2="42"/><line x1="36" y1="218" x2="36" y2="236"/><line x1="42" y1="24" x2="42" y2="42"/><line x1="42" y1="218" x2="42" y2="236"/><line x1="48" y1="24" x2="48" y2="42"/><line x1="48" y1="218" x2="48" y2="236"/><line x1="54" y1="24" x2="54" y2="42"/><line x1="54" y1="218" x2="54" y2="236"/><line x1="60" y1="24" x2="60" y2="42"/><line x1="60" y1="218" x2="60" y2="236"/><line x1="66" y1="24" x2="66" y2="42"/><line x1="66" y1="218" x2="66" y2="236"/><line x1="72" y1="24" x2="72" y2="42"/><line x1="72" y1="218" x2="72" y2="236"/><line x1="78" y1="24" x2="78" y2="42"/><line x1="78" y1="218" x2="78" y2="236"/><line x1="84" y1="24" x2="84" y2="42"/><line x1="84" y1="218" x2="84" y2="236"/><line x1="90" y1="24" x2="90" y2="42"/><line x1="90" y1="218" x2="90" y2="236"/><line x1="96" y1="24" x2="96" y2="42"/><line x1="96" y1="218" x2="96" y2="236"/><line x1="102" y1="24" x2="102" y2="42"/><line x1="102" y1="218" x2="102" y2="236"/><line x1="108" y1="24" x2="108" y2="42"/><line x1="108" y1="218" x2="108" y2="236"/><line x1="114" y1="24" x2="114" y2="42"/><line x1="114" y1="218" x2="114" y2="236"/><line x1="120" y1="24" x2="120" y2="42"/><line x1="120" y1="218" x2="120" y2="236"/><line x1="126" y1="24" x2="126" y2="42"/><line x1="126" y1="218" x2="126" y2="236"/><line x1="132" y1="24" x2="132" y2="42"/><line x1="132" y1="218" x2="132" y2="236"/><line x1="138" y1="24" x2="138" y2="42"/><line x1="138" y1="218" x2="138" y2="236"/><line x1="144" y1="24" x2="144" y2="42"/><line x1="144" y1="218" x2="144" y2="236"/><line x1="150" y1="24" x2="150" y2="42"/><line x1="150" y1="218" x2="150" y2="236"/><line x1="156" y1="24" x2="156" y2="42"/><line x1="156" y1="218" x2="156" y2="236"/></g>
-<image href="assets/logo-green.png" x="38" y="66" width="104" height="82"/>
-<text x="90" y="180" text-anchor="middle" font-family="Fraunces, serif" font-weight="800" font-size="19" fill="#0A3F1E">Gold</text>
-<rect x="60" y="192" width="60" height="3" rx="1.5" fill="#0E5A2A"/>
-</svg></div><div class="txt"><b>Sachets</b><small>Ask about availability</small><a class="btn btn-wa btn-sm" href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20enquire%20about%20Shiwani%20Tea%20Gold%20%E2%80%93%20sachets.%20Please%20share%20the%20price%20and%20availability." data-wa="gold" data-f="sachet" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enquire</a></div></div></div></div>
+<div class="fmt-row"><div class="fmt"><div class="art"><img src="assets/pack/gold-jar.webp" alt="Shiwani Tea Gold 1 kg jar" loading="lazy" width="881" height="1007"></div><div class="txt"><b>1 kg jar</b><small>Current pack</small><a class="btn btn-wa btn-sm" href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20enquire%20about%20Shiwani%20Tea%20Gold%20-%201%20kg%20jar.%20Please%20share%20the%20price%20and%20availability." data-wa="gold" data-f="jar-1" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enquire</a></div></div><div class="fmt"><div class="art"><img src="assets/pack/gold-pouch.webp" alt="Shiwani Tea Gold pouch" loading="lazy" width="917" height="1278"></div><div class="txt"><b>Pouch</b><small>Current pack</small><a class="btn btn-wa btn-sm" href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20enquire%20about%20Shiwani%20Tea%20Gold%20-%20pouch.%20Please%20share%20the%20price%20and%20availability." data-wa="gold" data-f="pouch" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enquire</a></div></div><div class="fmt"><div class="art"><img src="assets/pack/gold-jar-3kg.webp" alt="Shiwani Tea Gold 3 kg jar" loading="lazy" width="820" height="1450"></div><div class="txt"><b>3 kg jar</b><small>Current pack</small><a class="btn btn-wa btn-sm" href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20enquire%20about%20Shiwani%20Tea%20Gold%20-%203%20kg%20jar.%20Please%20share%20the%20price%20and%20availability." data-wa="gold" data-f="jar-3" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enquire</a></div></div></div></div>
 <div class="fmt-panel" id="fmt-premium" data-k="premium" role="tabpanel" aria-labelledby="tab-premium">
-<div class="fmt-row"><div class="fmt"><div class="art"><img src="assets/pouch-premium.webp" alt="Shiwani Tea Premium pouch" loading="lazy"></div><div class="txt"><b>1Kg Pouch</b><small>Current pack</small><a class="btn btn-wa btn-sm" href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20enquire%20about%20Shiwani%20Tea%20Premium%20%E2%80%93%201Kg%20pouch.%20Please%20share%20the%20price%20and%20availability." data-wa="premium" data-f="pouch" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enquire</a></div></div><div class="fmt"><div class="art"><svg viewBox="0 0 220 300" role="img" aria-label="Shiwani Tea Premium jar design preview"><defs>
-<linearGradient id="jpremiuml" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1466B8"/><stop offset="1" stop-color="#0A3C7A"/></linearGradient>
-<linearGradient id="jpremiumb" x1="0" x2="1"><stop offset="0" stop-color="#0A3C7A"/><stop offset=".45" stop-color="#3E93E6"/><stop offset="1" stop-color="#1466B8"/></linearGradient>
-<linearGradient id="jpremiumg" x1="0" x2="1"><stop offset="0" stop-color="#1b0d06"/><stop offset=".5" stop-color="#4a2a17"/><stop offset="1" stop-color="#1b0d06"/></linearGradient>
-<pattern id="jpremiump" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.1" fill="#6b3f22"/><circle cx="7.5" cy="7" r="1.6" fill="#2a160a"/></pattern></defs>
-<ellipse cx="110" cy="288" rx="86" ry="9" fill="rgba(0,0,0,.25)"/>
-<rect x="26" y="70" width="168" height="214" rx="30" fill="url(#jpremiumg)"/><rect x="26" y="70" width="168" height="214" rx="30" fill="url(#jpremiump)" opacity=".8"/>
-<rect x="26" y="70" width="168" height="214" rx="30" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
-<rect x="38" y="56" width="144" height="22" rx="6" fill="rgba(255,255,255,.25)"/>
-<rect x="34" y="14" width="152" height="50" rx="12" fill="url(#jpremiuml)"/>
-<g stroke="rgba(0,0,0,.18)" stroke-width="3"><line x1="48" y1="20" x2="48" y2="58"/><line x1="60" y1="20" x2="60" y2="58"/><line x1="72" y1="20" x2="72" y2="58"/><line x1="84" y1="20" x2="84" y2="58"/><line x1="96" y1="20" x2="96" y2="58"/><line x1="108" y1="20" x2="108" y2="58"/><line x1="120" y1="20" x2="120" y2="58"/><line x1="132" y1="20" x2="132" y2="58"/><line x1="144" y1="20" x2="144" y2="58"/><line x1="156" y1="20" x2="156" y2="58"/><line x1="168" y1="20" x2="168" y2="58"/></g>
-<rect x="34" y="14" width="152" height="12" rx="6" fill="rgba(255,255,255,.28)"/>
-<rect x="26" y="120" width="168" height="124" fill="url(#jpremiumb)"/>
-<rect x="26" y="120" width="168" height="5" fill="#F3D58A" opacity=".9"/><rect x="26" y="239" width="168" height="5" fill="#F3D58A" opacity=".9"/>
-<image href="assets/logo-white.png" x="62" y="128" width="96" height="75"/>
-<text x="110" y="226" text-anchor="middle" font-family="Fraunces, serif" font-weight="800" font-size="20" fill="#FFFFFF">Premium</text>
-<path d="M44 86 q-6 90 0 186" stroke="rgba(255,255,255,.45)" stroke-width="9" fill="none" stroke-linecap="round"/>
-<path d="M62 84 q-3 30 0 30" stroke="rgba(255,255,255,.3)" stroke-width="5" fill="none" stroke-linecap="round"/>
-</svg></div><div class="txt"><b>Jar</b><small>Ask about availability</small><a class="btn btn-wa btn-sm" href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20enquire%20about%20Shiwani%20Tea%20Premium%20%E2%80%93%20jar.%20Please%20share%20the%20price%20and%20availability." data-wa="premium" data-f="jar" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enquire</a></div></div><div class="fmt"><div class="art"><svg viewBox="0 0 180 260" role="img" aria-label="Shiwani Tea Premium sachet design preview"><defs>
-<linearGradient id="spremiumb" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3E93E6"/><stop offset=".55" stop-color="#1466B8"/><stop offset="1" stop-color="#0A3C7A"/></linearGradient>
-<linearGradient id="spremiums" x1="0" x2="1"><stop offset="0" stop-color="rgba(0,0,0,.25)"/><stop offset=".18" stop-color="rgba(255,255,255,.35)"/><stop offset=".3" stop-color="rgba(255,255,255,0)"/><stop offset=".85" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.3)"/></linearGradient></defs>
-<ellipse cx="90" cy="252" rx="66" ry="6" fill="rgba(0,0,0,.22)"/>
-<path d="M20 22 L20 22 L28 15 L36 22 L44 15 L52 22 L60 15 L68 22 L76 15 L84 22 L92 15 L100 22 L108 15 L116 22 L124 15 L132 22 L140 15 L148 22 L156 15 L160 238 L160 238 L152 245 L144 238 L136 245 L128 238 L120 245 L112 238 L104 245 L96 238 L88 245 L80 238 L72 245 L64 238 L56 245 L48 238 L40 245 L32 238 L24 245 L20 238 Z" fill="url(#spremiumb)"/><path d="M20 22 L20 22 L28 15 L36 22 L44 15 L52 22 L60 15 L68 22 L76 15 L84 22 L92 15 L100 22 L108 15 L116 22 L124 15 L132 22 L140 15 L148 22 L156 15 L160 238 L160 238 L152 245 L144 238 L136 245 L128 238 L120 245 L112 238 L104 245 L96 238 L88 245 L80 238 L72 245 L64 238 L56 245 L48 238 L40 245 L32 238 L24 245 L20 238 Z" fill="url(#spremiums)"/>
-<rect x="20" y="22" width="140" height="22" fill="rgba(0,0,0,.12)"/><rect x="20" y="216" width="140" height="22" fill="rgba(0,0,0,.12)"/>
-<g stroke="rgba(255,255,255,.25)" stroke-width="1.5"><line x1="24" y1="24" x2="24" y2="42"/><line x1="24" y1="218" x2="24" y2="236"/><line x1="30" y1="24" x2="30" y2="42"/><line x1="30" y1="218" x2="30" y2="236"/><line x1="36" y1="24" x2="36" y2="42"/><line x1="36" y1="218" x2="36" y2="236"/><line x1="42" y1="24" x2="42" y2="42"/><line x1="42" y1="218" x2="42" y2="236"/><line x1="48" y1="24" x2="48" y2="42"/><line x1="48" y1="218" x2="48" y2="236"/><line x1="54" y1="24" x2="54" y2="42"/><line x1="54" y1="218" x2="54" y2="236"/><line x1="60" y1="24" x2="60" y2="42"/><line x1="60" y1="218" x2="60" y2="236"/><line x1="66" y1="24" x2="66" y2="42"/><line x1="66" y1="218" x2="66" y2="236"/><line x1="72" y1="24" x2="72" y2="42"/><line x1="72" y1="218" x2="72" y2="236"/><line x1="78" y1="24" x2="78" y2="42"/><line x1="78" y1="218" x2="78" y2="236"/><line x1="84" y1="24" x2="84" y2="42"/><line x1="84" y1="218" x2="84" y2="236"/><line x1="90" y1="24" x2="90" y2="42"/><line x1="90" y1="218" x2="90" y2="236"/><line x1="96" y1="24" x2="96" y2="42"/><line x1="96" y1="218" x2="96" y2="236"/><line x1="102" y1="24" x2="102" y2="42"/><line x1="102" y1="218" x2="102" y2="236"/><line x1="108" y1="24" x2="108" y2="42"/><line x1="108" y1="218" x2="108" y2="236"/><line x1="114" y1="24" x2="114" y2="42"/><line x1="114" y1="218" x2="114" y2="236"/><line x1="120" y1="24" x2="120" y2="42"/><line x1="120" y1="218" x2="120" y2="236"/><line x1="126" y1="24" x2="126" y2="42"/><line x1="126" y1="218" x2="126" y2="236"/><line x1="132" y1="24" x2="132" y2="42"/><line x1="132" y1="218" x2="132" y2="236"/><line x1="138" y1="24" x2="138" y2="42"/><line x1="138" y1="218" x2="138" y2="236"/><line x1="144" y1="24" x2="144" y2="42"/><line x1="144" y1="218" x2="144" y2="236"/><line x1="150" y1="24" x2="150" y2="42"/><line x1="150" y1="218" x2="150" y2="236"/><line x1="156" y1="24" x2="156" y2="42"/><line x1="156" y1="218" x2="156" y2="236"/></g>
-<image href="assets/logo-white.png" x="38" y="66" width="104" height="82"/>
-<text x="90" y="180" text-anchor="middle" font-family="Fraunces, serif" font-weight="800" font-size="19" fill="#FFFFFF">Premium</text>
-<rect x="60" y="192" width="60" height="3" rx="1.5" fill="#F3D58A"/>
-</svg></div><div class="txt"><b>Sachets</b><small>Ask about availability</small><a class="btn btn-wa btn-sm" href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20enquire%20about%20Shiwani%20Tea%20Premium%20%E2%80%93%20sachets.%20Please%20share%20the%20price%20and%20availability." data-wa="premium" data-f="sachet" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enquire</a></div></div></div></div>
+<div class="fmt-row"><div class="fmt"><div class="art"><img src="assets/pack/premium-jar-pack.webp" alt="Shiwani Tea Premium jar" loading="lazy" width="917" height="1010"></div><div class="txt"><b>Jar</b><small>Current pack</small><a class="btn btn-wa btn-sm" href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20enquire%20about%20Shiwani%20Tea%20Premium%20%E2%80%93%20jar.%20Please%20share%20the%20price%20and%20availability." data-wa="premium" data-f="jar" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enquire</a></div></div></div></div>
 <div class="fmt-panel" id="fmt-elaichi" data-k="elaichi" role="tabpanel" aria-labelledby="tab-elaichi">
-<div class="fmt-row"><div class="fmt"><div class="art"><img src="assets/pouch-elaichi.webp" alt="Shiwani Tea Elaichi Chai pouch" loading="lazy"></div><div class="txt"><b>1Kg Pouch</b><small>Current pack</small><a class="btn btn-wa btn-sm" href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20enquire%20about%20Shiwani%20Tea%20Elaichi%20Chai%20%E2%80%93%201Kg%20pouch.%20Please%20share%20the%20price%20and%20availability." data-wa="elaichi" data-f="pouch" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enquire</a></div></div><div class="fmt"><div class="art"><svg viewBox="0 0 220 300" role="img" aria-label="Shiwani Tea Elaichi Chai jar design preview"><defs>
-<linearGradient id="jelaichil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C3CF34"/><stop offset="1" stop-color="#2E7A2A"/></linearGradient>
-<linearGradient id="jelaichib" x1="0" x2="1"><stop offset="0" stop-color="#2E7A2A"/><stop offset=".45" stop-color="#EEF27A"/><stop offset="1" stop-color="#C3CF34"/></linearGradient>
-<linearGradient id="jelaichig" x1="0" x2="1"><stop offset="0" stop-color="#1b0d06"/><stop offset=".5" stop-color="#4a2a17"/><stop offset="1" stop-color="#1b0d06"/></linearGradient>
-<pattern id="jelaichip" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.1" fill="#6b3f22"/><circle cx="7.5" cy="7" r="1.6" fill="#2a160a"/></pattern></defs>
-<ellipse cx="110" cy="288" rx="86" ry="9" fill="rgba(0,0,0,.25)"/>
-<rect x="26" y="70" width="168" height="214" rx="30" fill="url(#jelaichig)"/><rect x="26" y="70" width="168" height="214" rx="30" fill="url(#jelaichip)" opacity=".8"/>
-<rect x="26" y="70" width="168" height="214" rx="30" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
-<rect x="38" y="56" width="144" height="22" rx="6" fill="rgba(255,255,255,.25)"/>
-<rect x="34" y="14" width="152" height="50" rx="12" fill="url(#jelaichil)"/>
-<g stroke="rgba(0,0,0,.18)" stroke-width="3"><line x1="48" y1="20" x2="48" y2="58"/><line x1="60" y1="20" x2="60" y2="58"/><line x1="72" y1="20" x2="72" y2="58"/><line x1="84" y1="20" x2="84" y2="58"/><line x1="96" y1="20" x2="96" y2="58"/><line x1="108" y1="20" x2="108" y2="58"/><line x1="120" y1="20" x2="120" y2="58"/><line x1="132" y1="20" x2="132" y2="58"/><line x1="144" y1="20" x2="144" y2="58"/><line x1="156" y1="20" x2="156" y2="58"/><line x1="168" y1="20" x2="168" y2="58"/></g>
-<rect x="34" y="14" width="152" height="12" rx="6" fill="rgba(255,255,255,.28)"/>
-<rect x="26" y="120" width="168" height="124" fill="url(#jelaichib)"/>
-<rect x="26" y="120" width="168" height="5" fill="#C0262D" opacity=".9"/><rect x="26" y="239" width="168" height="5" fill="#C0262D" opacity=".9"/>
-<image href="assets/logo-green.png" x="62" y="128" width="96" height="75"/>
-<text x="110" y="226" text-anchor="middle" font-family="Fraunces, serif" font-weight="800" font-size="16" fill="#0A3F1E">Elaichi Chai</text>
-<path d="M44 86 q-6 90 0 186" stroke="rgba(255,255,255,.45)" stroke-width="9" fill="none" stroke-linecap="round"/>
-<path d="M62 84 q-3 30 0 30" stroke="rgba(255,255,255,.3)" stroke-width="5" fill="none" stroke-linecap="round"/>
-</svg></div><div class="txt"><b>Jar</b><small>Ask about availability</small><a class="btn btn-wa btn-sm" href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20enquire%20about%20Shiwani%20Tea%20Elaichi%20Chai%20%E2%80%93%20jar.%20Please%20share%20the%20price%20and%20availability." data-wa="elaichi" data-f="jar" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enquire</a></div></div><div class="fmt"><div class="art"><svg viewBox="0 0 180 260" role="img" aria-label="Shiwani Tea Elaichi Chai sachet design preview"><defs>
-<linearGradient id="selaichib" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#EEF27A"/><stop offset=".55" stop-color="#C3CF34"/><stop offset="1" stop-color="#2E7A2A"/></linearGradient>
-<linearGradient id="selaichis" x1="0" x2="1"><stop offset="0" stop-color="rgba(0,0,0,.25)"/><stop offset=".18" stop-color="rgba(255,255,255,.35)"/><stop offset=".3" stop-color="rgba(255,255,255,0)"/><stop offset=".85" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.3)"/></linearGradient></defs>
-<ellipse cx="90" cy="252" rx="66" ry="6" fill="rgba(0,0,0,.22)"/>
-<path d="M20 22 L20 22 L28 15 L36 22 L44 15 L52 22 L60 15 L68 22 L76 15 L84 22 L92 15 L100 22 L108 15 L116 22 L124 15 L132 22 L140 15 L148 22 L156 15 L160 238 L160 238 L152 245 L144 238 L136 245 L128 238 L120 245 L112 238 L104 245 L96 238 L88 245 L80 238 L72 245 L64 238 L56 245 L48 238 L40 245 L32 238 L24 245 L20 238 Z" fill="url(#selaichib)"/><path d="M20 22 L20 22 L28 15 L36 22 L44 15 L52 22 L60 15 L68 22 L76 15 L84 22 L92 15 L100 22 L108 15 L116 22 L124 15 L132 22 L140 15 L148 22 L156 15 L160 238 L160 238 L152 245 L144 238 L136 245 L128 238 L120 245 L112 238 L104 245 L96 238 L88 245 L80 238 L72 245 L64 238 L56 245 L48 238 L40 245 L32 238 L24 245 L20 238 Z" fill="url(#selaichis)"/>
-<rect x="20" y="22" width="140" height="22" fill="rgba(0,0,0,.12)"/><rect x="20" y="216" width="140" height="22" fill="rgba(0,0,0,.12)"/>
-<g stroke="rgba(255,255,255,.25)" stroke-width="1.5"><line x1="24" y1="24" x2="24" y2="42"/><line x1="24" y1="218" x2="24" y2="236"/><line x1="30" y1="24" x2="30" y2="42"/><line x1="30" y1="218" x2="30" y2="236"/><line x1="36" y1="24" x2="36" y2="42"/><line x1="36" y1="218" x2="36" y2="236"/><line x1="42" y1="24" x2="42" y2="42"/><line x1="42" y1="218" x2="42" y2="236"/><line x1="48" y1="24" x2="48" y2="42"/><line x1="48" y1="218" x2="48" y2="236"/><line x1="54" y1="24" x2="54" y2="42"/><line x1="54" y1="218" x2="54" y2="236"/><line x1="60" y1="24" x2="60" y2="42"/><line x1="60" y1="218" x2="60" y2="236"/><line x1="66" y1="24" x2="66" y2="42"/><line x1="66" y1="218" x2="66" y2="236"/><line x1="72" y1="24" x2="72" y2="42"/><line x1="72" y1="218" x2="72" y2="236"/><line x1="78" y1="24" x2="78" y2="42"/><line x1="78" y1="218" x2="78" y2="236"/><line x1="84" y1="24" x2="84" y2="42"/><line x1="84" y1="218" x2="84" y2="236"/><line x1="90" y1="24" x2="90" y2="42"/><line x1="90" y1="218" x2="90" y2="236"/><line x1="96" y1="24" x2="96" y2="42"/><line x1="96" y1="218" x2="96" y2="236"/><line x1="102" y1="24" x2="102" y2="42"/><line x1="102" y1="218" x2="102" y2="236"/><line x1="108" y1="24" x2="108" y2="42"/><line x1="108" y1="218" x2="108" y2="236"/><line x1="114" y1="24" x2="114" y2="42"/><line x1="114" y1="218" x2="114" y2="236"/><line x1="120" y1="24" x2="120" y2="42"/><line x1="120" y1="218" x2="120" y2="236"/><line x1="126" y1="24" x2="126" y2="42"/><line x1="126" y1="218" x2="126" y2="236"/><line x1="132" y1="24" x2="132" y2="42"/><line x1="132" y1="218" x2="132" y2="236"/><line x1="138" y1="24" x2="138" y2="42"/><line x1="138" y1="218" x2="138" y2="236"/><line x1="144" y1="24" x2="144" y2="42"/><line x1="144" y1="218" x2="144" y2="236"/><line x1="150" y1="24" x2="150" y2="42"/><line x1="150" y1="218" x2="150" y2="236"/><line x1="156" y1="24" x2="156" y2="42"/><line x1="156" y1="218" x2="156" y2="236"/></g>
-<image href="assets/logo-green.png" x="38" y="66" width="104" height="82"/>
-<text x="90" y="180" text-anchor="middle" font-family="Fraunces, serif" font-weight="800" font-size="15" fill="#0A3F1E">Elaichi Chai</text>
-<rect x="60" y="192" width="60" height="3" rx="1.5" fill="#C0262D"/>
-</svg></div><div class="txt"><b>Sachets</b><small>Ask about availability</small><a class="btn btn-wa btn-sm" href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20enquire%20about%20Shiwani%20Tea%20Elaichi%20Chai%20%E2%80%93%20sachets.%20Please%20share%20the%20price%20and%20availability." data-wa="elaichi" data-f="sachet" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enquire</a></div></div></div></div>
-    <p class="fmt-note">Jar and sachet designs are previews. Other pack sizes &amp; formats on enquiry.</p>
+<div class="fmt-row"><div class="fmt"><div class="art"><img src="assets/pack/elaichi-pouch.webp" alt="Shiwani Tea Elaichi Chai pouch" loading="lazy" width="703" height="999"></div><div class="txt"><b>1Kg Pouch</b><small>Current pack</small><a class="btn btn-wa btn-sm" href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20enquire%20about%20Shiwani%20Tea%20Elaichi%20Chai%20%E2%80%93%201Kg%20pouch.%20Please%20share%20the%20price%20and%20availability." data-wa="elaichi" data-f="pouch" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enquire</a></div></div><div class="fmt"><div class="art"><img src="assets/pack/elaichi-jar.webp" alt="Shiwani Tea Elaichi Chai jar" loading="lazy" width="915" height="996"></div><div class="txt"><b>Jar</b><small>Ask about availability</small><a class="btn btn-wa btn-sm" href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20enquire%20about%20Shiwani%20Tea%20Elaichi%20Chai%20%E2%80%93%20jar.%20Please%20share%20the%20price%20and%20availability." data-wa="elaichi" data-f="jar" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enquire</a></div></div><div class="fmt"><div class="art"><img src="assets/pack/elaichi-sachet.webp" alt="Shiwani Tea Elaichi Chai sachet" loading="lazy" width="847" height="1225"></div><div class="txt"><b>Sachets</b><small>Ask about availability</small><a class="btn btn-wa btn-sm" href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20enquire%20about%20Shiwani%20Tea%20Elaichi%20Chai%20%E2%80%93%20sachets.%20Please%20share%20the%20price%20and%20availability." data-wa="elaichi" data-f="sachet" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enquire</a></div></div></div></div>
+    <p class="fmt-note">Pack photographs show Shiwani Tea packaging. Other pack sizes on enquiry.</p>
   </div>
 </section>
 
@@ -781,7 +701,7 @@ footer .fine{margin-top:16px;font-size:12.5px;opacity:.7}
     <ol class="steps">
       <li class="reveal"><b>Tea gardens</b><p>Every blend starts with tea leaves from India’s tea gardens. Premium draws on the finest tea estates.</p></li>
       <li class="reveal d1"><b>CTC</b><p>Crush, tear, curl: the leaf becomes the granular CTC tea that brews a strong, deep chai.</p></li>
-      <li class="reveal d2"><b>Blended</b><p>Leaves are blended for a cup that tastes the same every time. Gold is 100% blended.</p></li>
+      <li class="reveal d2"><b>Blended</b><p>We blend the tea leaves for Gold, Premium and Elaichi Chai so each blend tastes consistent from cup to cup.</p></li>
       <li class="reveal d3"><b>Packed in Siliguri</b><p>Sealed into Shiwani pouches by Star Tea Co. in Matigara, Siliguri.</p></li>
       <li class="reveal d3"><b>Your cup</b><p>Boil, brew, pour, sip. Taste the serenity.</p></li>
     </ol>
@@ -792,7 +712,7 @@ footer .fine{margin-top:16px;font-size:12.5px;opacity:.7}
 <section class="brew" id="brew" aria-labelledby="h-brew">
   <div class="wrap grid">
     <div class="cupwrap reveal">
-      <img src="assets/brew-chai.webp" alt="Hot chai poured through a strainer into a clay kulhad, with a Shiwani Tea Gold pouch, ginger and cardamom on a wooden table" loading="lazy" width="864" height="1152">
+      <img src="assets/a_rich_cinematic_high_detail_product_scene_clos.png" alt="Hot chai poured through a strainer into a clay kulhad beside a Shiwani Tea Gold pouch" loading="lazy" width="1086" height="1448">
     </div>
     <div>
       <span class="eyebrow reveal" style="color:#F2A93B">How to brew</span>
@@ -874,7 +794,7 @@ footer .fine{margin-top:16px;font-size:12.5px;opacity:.7}
     </div>
     <p class="fine">Shiwani Tea · Manufactured &amp; packed by Star Tea Co., Siliguri, Dist. Darjeeling, West Bengal 734010</p>
     <p class="foot-contact"><a href="tel:+919800864895"><svg><use href="#i-phone"/></svg>+91 98008 64895</a><a href="https://wa.me/919800864895?text=Hello%20Shiwani%20Tea%21%20I%27d%20like%20to%20know%20more%20about%20your%20teas.%20Please%20share%20prices%20and%20availability." data-wa="any" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a><a href="mailto:shiwanitea@gmail.com"><svg><use href="#i-mail"/></svg>shiwanitea@gmail.com</a></p>
-    <p class="fine">Pack images are renderings of Shiwani Tea packaging. Jar and sachet designs are previews. Prices on enquiry.</p>
+    <p class="fine">Pack photographs show Shiwani Tea packaging. Prices on enquiry.</p>
     <details>
       <summary>Photo credits</summary>
       <ul>
@@ -892,7 +812,7 @@ const WHATSAPP_NUMBER = '919800864895';
 /* ================================================================================================ */
 (function(){
   const NAMES={gold:'Shiwani Tea Gold',premium:'Shiwani Tea Premium',elaichi:'Shiwani Tea Elaichi Chai',all:'all Shiwani Tea blends'};
-  const PACK={pouch:'1Kg pouch',jar:'jar',sachet:'sachets',other:'another pack size'};
+  const PACK={pouch:'1Kg pouch',jar:'jar','jar-1':'1 kg jar','jar-3':'3 kg jar',sachet:'sachets',other:'another pack size'};
   function msg(p,f,q,name,city){
     let m;
     if(!p||p==='any') m="Hello Shiwani Tea! I'd like to know more about your teas. Please share prices and availability.";
@@ -908,7 +828,12 @@ const WHATSAPP_NUMBER = '919800864895';
   document.querySelectorAll('[data-wa]').forEach(a=>{a.href=link(msg(a.dataset.wa,a.dataset.f||'pouch'))});
   // form
   const $=id=>document.getElementById(id);
-  const upd=()=>{const t=msg($('fBlend').value,$('fPack').value,parseInt($('fQty').value,10)||1,$('fName').value.trim(),$('fCity').value.trim());$('fPreview').textContent=t;$('fSend').href=link(t)};
+  function syncPack(){
+    const blend=$('fBlend').value, pack=$('fPack');
+    [...pack.options].forEach(o=>{const hide=blend==='premium'&&(o.value==='pouch'||o.value==='sachet');o.hidden=hide;o.disabled=hide});
+    if(blend==='premium'&&(pack.value==='pouch'||pack.value==='sachet')) pack.value='jar';
+  }
+  const upd=()=>{syncPack();const t=msg($('fBlend').value,$('fPack').value,parseInt($('fQty').value,10)||1,$('fName').value.trim(),$('fCity').value.trim());$('fPreview').textContent=t;$('fSend').href=link(t)};
   ['fBlend','fPack','fQty','fName','fCity'].forEach(i=>{$(i).addEventListener('input',upd);$(i).addEventListener('change',upd)});upd();
   $('yr').textContent=new Date().getFullYear();
   // tabs
