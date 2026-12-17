@@ -5,10 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shiwani Tea · Gold, Premium &amp; Elaichi Chai CTC tea from Siliguri</title>
 <meta name="description" content="Shiwani Tea: Gold, Premium and Elaichi Chai CTC chai patti, packed in Siliguri, Darjeeling district. Enquire on WhatsApp for price and availability.">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#07351A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shiwani Tea">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Shiwani Tea · Taste The Serenity">
 <meta property="og:description" content="Gold, Premium and Elaichi Chai CTC tea. Enquire on WhatsApp.">
-<meta property="og:image" content="assets/hero-stage.webp">
+<meta property="og:image" content="assets/hero-garden-wide.png">
+<meta property="og:image:alt" content="Tea gardens above Shiwani Tea, packed in Siliguri">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shiwani Tea · Gold, Premium &amp; Elaichi Chai CTC tea from Siliguri">
+<meta name="twitter:description" content="Shiwani Tea: Gold, Premium and Elaichi Chai CTC chai patti, packed in Siliguri, Darjeeling district. Enquire on WhatsApp for price and availability.">
+<meta name="twitter:image" content="assets/hero-garden-wide.png">
+<script type="application/ld+json" id="seo-ld">
+{"@context":"https://schema.org","@graph":[
+{"@type":"LocalBusiness","@id":"/#business","name":"Shiwani Tea","url":"/","image":"/assets/logo-white.png","logo":"/assets/logo-white.png","description":"Gold, Premium and Elaichi Chai CTC chai patti, packed in Siliguri, Darjeeling district.","email":"shiwanitea@gmail.com","telephone":"+919800864895","address":{"@type":"PostalAddress","streetAddress":"Nabin Jote, Nimai, Patharghata, Matigara","addressLocality":"Siliguri","addressRegion":"West Bengal","postalCode":"734010","addressCountry":"IN"},"areaServed":"IN"},
+{"@type":"ItemList","name":"Shiwani Tea blends","itemListElement":[
+{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"Shiwani Tea Gold","description":"100% natural CTC tea. 1 kg packet, 1 kg jar and sachet.","brand":{"@type":"Brand","name":"Shiwani Tea"},"image":"/assets/pack/gold-pouch.webp"}},
+{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"Shiwani Tea Premium","description":"Premium CTC tea. 1 kg packet and jar.","brand":{"@type":"Brand","name":"Shiwani Tea"},"image":"/assets/pack/premium-jar-pack.webp"}},
+{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"Shiwani Tea Elaichi Chai","description":"CTC tea with elaichi. 1 kg packet, jar and sachets.","brand":{"@type":"Brand","name":"Shiwani Tea"},"image":"/assets/pack/elaichi-pouch.webp"}}
+]}
+]}
+</script>
+<script>
+(function(){
+  if(location.protocol==='file:'||!location.origin||location.origin==='null') return;
+  var page=location.origin+location.pathname.replace(/index\.html$/,'');
+  var canon=document.createElement('link');
+  canon.rel='canonical';
+  canon.href=page;
+  document.head.appendChild(canon);
+  function setMeta(sel,val){var el=document.querySelector(sel); if(el) el.setAttribute('content',val);}
+  var ogUrl=document.createElement('meta');
+  ogUrl.setAttribute('property','og:url');
+  ogUrl.setAttribute('content',page);
+  document.head.appendChild(ogUrl);
+  setMeta('meta[property="og:image"]',location.origin+'/assets/hero-garden-wide.png');
+  setMeta('meta[name="twitter:image"]',location.origin+'/assets/hero-garden-wide.png');
+  var ld=document.getElementById('seo-ld');
+  if(!ld) return;
+  try{
+    var data=JSON.parse(ld.textContent);
+    (function fix(o){
+      if(!o||typeof o!=='object') return;
+      Object.keys(o).forEach(function(k){
+        var v=o[k];
+        if(typeof v==='string'&&v.charAt(0)==='/') o[k]=location.origin+v;
+        else fix(v);
+      });
+    })(data);
+    ld.textContent=JSON.stringify(data);
+  }catch(e){}
+})();
+</script>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -577,7 +627,7 @@ footer .fine{margin-top:16px;font-size:12.5px;opacity:.7}
   <div class="wrap hero-layout">
     <div class="hero-copy">
       <span class="hero-kicker reveal">Shiwani Tea</span>
-      <h1 id="h-hero" class="reveal d1"><span class="taste">Taste the</span> <span class="script">Serenity</span><span class="cupline">in every cup</span></h1>
+      <h1 id="h-hero" class="reveal d1"><span class="sr-only">Shiwani Tea. Gold, Premium and Elaichi Chai CTC tea from Siliguri.</span><span class="taste">Taste the</span> <span class="script">Serenity</span><span class="cupline">in every cup</span></h1>
       <p class="lede reveal d2">Strong, aromatic CTC chai patti in three blends: Gold, Premium and Elaichi Chai. Packed in Siliguri, at the foot of the Darjeeling hills.</p>
       <ul class="chips reveal d3">
         <li><svg><use href="#i-leaf"/></svg>100% Natural</li><li><svg><use href="#i-cup"/></svg>CTC Tea</li><li><svg><use href="#i-pin"/></svg>Product of India</li>
@@ -602,9 +652,9 @@ footer .fine{margin-top:16px;font-size:12.5px;opacity:.7}
       <h2 id="h-range">Three blends. One <span class="script">family.</span></h2>
     </div>
     <div class="bento">
-      <a class="tile t-gold reveal" href="#gold"><img src="assets/pack/gold-pouch.webp" alt="" loading="lazy" width="917" height="1278"><b>Shiwani Tea Gold</b><small>Rich aroma · Strong &amp; refreshing</small></a>
-      <a class="tile t-premium reveal d1" href="#premium"><img src="assets/pack/premium-jar-pack.webp" alt="" loading="lazy" width="917" height="1010"><b>Shiwani Tea Premium</b><small>Premium CTC tea</small></a>
-      <a class="tile t-elaichi reveal d2" href="#elaichi"><img src="assets/pack/elaichi-pouch.webp" alt="" loading="lazy" width="703" height="999"><b>Shiwani Tea Elaichi Chai</b><small>इलायची चाय · Refreshing aroma</small></a>
+      <a class="tile t-gold reveal" href="#gold"><img src="assets/pack/gold-pouch.webp" alt="Shiwani Tea Gold 1 kg packet" loading="lazy" width="917" height="1278"><b>Shiwani Tea Gold</b><small>Rich aroma · Strong &amp; refreshing</small></a>
+      <a class="tile t-premium reveal d1" href="#premium"><img src="assets/pack/premium-jar-pack.webp" alt="Shiwani Tea Premium jar" loading="lazy" width="917" height="1010"><b>Shiwani Tea Premium</b><small>Premium CTC tea</small></a>
+      <a class="tile t-elaichi reveal d2" href="#elaichi"><img src="assets/pack/elaichi-pouch.webp" alt="Shiwani Tea Elaichi Chai 1 kg packet" loading="lazy" width="703" height="999"><b>Shiwani Tea Elaichi Chai</b><small>इलायची चाय · Refreshing aroma</small></a>
     </div>
   </div>
 </section>
